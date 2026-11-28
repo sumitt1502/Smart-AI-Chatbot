@@ -1,0 +1,21 @@
+# Environment files
+.env
+**/.env
+
+# Virtual environments
+venv/
+.venv/
+**/venv/
+
+# Python cache
+__pycache__/
+**/__pycache__/
+*.pyc
+
+# Database files
+*.db
+*.sqlite3
+
+# IDE files
+.vscode/
+.DS_Storebackend/chatbot_backup.py

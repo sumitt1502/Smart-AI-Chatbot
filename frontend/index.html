@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart AI ChatBot</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<!-- Login button -->
+<div id="auth-screen" class="auth-screen">
+    <div class="auth-card">
+        <h1>✦ Smart AI</h1>
+        <p id="auth-subtitle">Login to continue</p>
+
+        <form id="auth-form">
+            <div id="username-field" style="display: none;">
+                <input
+                    type="text"
+                    id="auth-username"
+                    placeholder="Username"
+                    minlength="3"
+                    maxlength="50"
+                >
+            </div>
+
+            <input
+                type="email"
+                id="auth-email"
+                placeholder="Email address"
+                required
+            >
+
+            <input
+                type="password"
+                id="auth-password"
+                placeholder="Password (minimum 8 characters)"
+                minlength="8"
+                maxlength="128"
+                required
+            >
+
+            <button type="submit" id="auth-submit">Login</button>
+        </form>
+
+        <p id="auth-message" role="status"></p>
+
+        <p class="auth-switch">
+            <span id="auth-switch-text">Don't have an account?</span>
+            <button type="button" id="auth-switch-btn">Sign up</button>
+        </p>
+    </div>
+</div>
+
+
+<div class="app-container">
+
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <h2>✦ Smart AI</h2>
+            <button class="icon-btn" id="close-sidebar" aria-label="Close sidebar">✕</button>
+        </div>
+
+        <button class="new-chat-btn" id="new-chat-btn">
+            <span>＋</span> New Chat
+        </button>
+
+        <div class="sidebar-label">YOUR CHAT</div>
+
+        <div class="chat-history-list" id="chat-history-list"></div>
+      
+
+     
+<div class="sidebar-footer">
+    <div class="profile-icon" id="profile-icon">S</div>
+
+    <div class="profile-details">
+        <strong id="profile-username">Smart AI User</strong>
+        <small id="profile-email">Personal Assistant</small>
+    </div>
+
+    <button
+        type="button"
+        id="logout-btn"
+        class="logout-btn"
+        title="Logout"
+        aria-label="Logout"
+    >
+        ↪
+    </button>
+</div>
+
+    </aside>
+
+    <!-- Main Chat Area -->
+    <main class="main-content">
+
+        <header class="topbar">
+            <button class="icon-btn menu-btn" id="menu-btn" aria-label="Open sidebar">☰</button>
+            <div class="topbar-title">Smart AI <span>Assistant</span></div>
+            <div class="status"><span class="status-dot"></span> AI Online</div>
+            <button type="button" id="skill-gap-btn" class="skill-gap-btn">
+             📊 Career Analysis
+            </button>
+        </header>
+
+        <!-- Career Skill Gap Dashboard -->
+<section id="skill-gap-dashboard" class="skill-gap-dashboard" style="display: none;">
+
+    <div class="skill-gap-header">
+        <div>
+            <h2>Career Skill Gap Analysis</h2>
+            <p id="skill-gap-career">Your career progress</p>
+        </div>
+
+        <button type="button" id="close-skill-gap">✕</button>
+    </div>
+
+    <div class="progress-section">
+        <div class="progress-info">
+            <span>Overall Progress</span>
+            <strong id="skill-progress-text">0%</strong>
+        </div>
+
+        <div class="progress-bar">
+            <div id="skill-progress-fill" class="progress-fill"></div>
+        </div>
+    </div>
+
+    <div class="skill-gap-content">
+
+        <div class="skill-category">
+            <h3>✅ Learned Skills</h3>
+            <div id="learned-skills"></div>
+        </div>
+
+        <div class="skill-category">
+            <h3>📚 Skills to Learn</h3>
+            <div id="missing-skills"></div>
+        </div>
+
+    </div>
+
+    <button type="button" id="refresh-skill-gap">
+        ↻ Refresh Analysis
+    </button>
+
+    <button type="button" id="start-sql-quiz">
+    Start SQL Assessment
+</button>
+
+</section>
+
+<!-- SQL Quiz Section -->
+<section id="sql-quiz-section" style="display: none;">
+
+    <h2>SQL Skill Assessment</h2>
+
+    <p id="quiz-question-number"></p>
+
+    <h3 id="quiz-question"></h3>
+
+    <div id="quiz-options"></div>
+
+    <button id="quiz-previous">Previous</button>
+    <button id="quiz-next">Next</button>
+   <button
+    type="button"
+    id="quiz-submit"
+    style="display: inline-block !important; visibility: visible !important; background: green; color: white; padding: 12px 20px; margin: 10px;">
+    Submit Quiz
+</button>
+
+    <div id="quiz-result"></div>
+
+</section>
+
+<button type="button" id="open-sql-learning">
+    📚 SQL Learning
+</button>
+
+<!-- SQL Learning Section -->
+<section id="sql-learning-section" style="display: none;">
+
+    <div class="sql-learning-header">
+        <h2>SQL Learning</h2>
+        <button type="button" id="close-sql-learning">
+            ✕ Close
+        </button>
+    </div>
+
+    <div id="sql-lessons">
+
+        <h3>SQL Lessons</h3>
+
+        <button class="sql-lesson-btn" data-lesson="select">
+            1. SELECT
+        </button>
+
+        <button class="sql-lesson-btn" data-lesson="where">
+            2. WHERE
+        </button>
+
+        <button class="sql-lesson-btn" data-lesson="orderby">
+            3. ORDER BY
+        </button>
+
+        <button class="sql-lesson-btn" data-lesson="groupby">
+            4. GROUP BY
+        </button>
+
+        <button class="sql-lesson-btn" data-lesson="join">
+            5. JOIN
+        </button>
+
+    </div>
+
+    <div id="sql-lesson-content">
+        <h3>Welcome to SQL Learning!</h3>
+        <p>Select a lesson to start learning.</p>
+    </div>
+     <!-- SQL Learning Progress Dashboard -->
+
+    <div id="sql-progress-dashboard">
+
+        <h3>SQL Learning Progress</h3>
+
+        <div class="progress-stats">
+
+            <div class="progress-card">
+                <h4>Total Exercises</h4>
+                <p id="total-exercises">0</p>
+            </div>
+
+            <div class="progress-card">
+                <h4>Completed</h4>
+                <p id="completed-exercises">0</p>
+            </div>
+
+            <div class="progress-card">
+                <h4>Pending</h4>
+                <p id="pending-exercises">0</p>
+            </div>
+
+        </div>
+
+        <h4>Overall Progress</h4>
+
+        <div class="progress-bar">
+            <div id="sql-progress-fill"></div>
+        </div>
+
+        <p id="sql-progress-percentage">0% Completed</p>
+
+    </div>
+
+    <!-- SQL Practice Editor -->
+
+    <div id="sql-practice-editor">
+
+        <h3>SQL Practice Editor</h3>
+
+        <p>Write your SQL query below:</p>
+
+        <textarea
+            id="sql-query-input"
+            placeholder="SELECT * FROM Employees;"
+            rows="6">
+        </textarea>
+
+        <button type="button" id="run-sql-query">
+            ▶ Run Query
+        </button>
+        <button type="button" id="check-sql-answer">
+            ✓ Check Answer
+       </button>
+
+        <div id="sql-query-result"></div>
+
+    </div>
+
+    <!-- SQL Practice Exercises -->
+
+    <div id="sql-exercises">
+
+        <h3>SQL Practice Exercises</h3>
+
+        <div class="exercise-question">
+            <h4>Question 1</h4>
+            <p>Display all records from the Employees table.</p>
+            <button class="load-exercise"
+            data-exercise-id="1"
+             data-query="SELECT * FROM Employees;">
+                Try This Question
+            </button>
+        </div>
+
+        <div class="exercise-question">
+            <h4>Question 2</h4>
+            <p>Display employees who work in the IT department.</p>
+            <button class="load-exercise"
+                data-exercise-id="2"
+                data-query="SELECT * FROM Employees WHERE department = 'IT';">
+                Try This Question
+            </button>
+        </div>
+
+        <div class="exercise-question">
+            <h4>Question 3</h4>
+            <p>Find employees whose salary is greater than 40000.</p>
+            <button class="load-exercise"
+            data-exercise-id="3"
+             data-query="SELECT * FROM Employees WHERE salary > 40000;">
+                Try This Question
+            </button>
+        </div>
+
+        <div class="exercise-question">
+            <h4>Question 4</h4>
+            <p>Display employees in descending order of salary.</p>
+            <button class="load-exercise"
+            data-exercise-id="4"
+             data-query="SELECT * FROM Employees ORDER BY salary DESC;">
+                Try This Question
+            </button>
+        </div>
+
+    </div>
+
+</section>
+
+
+        <section class="chat-box" id="chat-box">
+
+            <div class="welcome-screen" id="welcome-screen">
+                <div class="welcome-icon">✦</div>
+                <h1>How can I help you?</h1>
+                <p>Ask me anything. Let's explore ideas together.</p>
+
+                <div class="suggestion-grid">
+                    <button class="suggestion-card" data-prompt="Explain Python in simple words">
+                        <span>💻</span>
+                        <strong>Learn something</strong>
+                        <small>Explain Python in simple words</small>
+                    </button>
+
+                    <button class="suggestion-card" data-prompt="Give me a project idea for machine learning">
+                        <span>🧠</span>
+                        <strong>Explore AI</strong>
+                        <small>Get a machine learning project idea</small>
+                    </button>
+
+                    <button class="suggestion-card" data-prompt="Help me improve my English communication">
+                        <span>💬</span>
+                        <strong>Improve skills</strong>
+                        <small>Practice English communication</small>
+                    </button>
+
+                    <button class="suggestion-card" data-prompt="Explain DBMS transactions with an example">
+                        <span>📚</span>
+                        <strong>Study smarter</strong>
+                        <small>Understand DBMS with examples</small>
+                    </button>
+                </div>
+            </div>
+
+        </section>
+
+        <div class="composer-wrapper">
+            <form class="input-area" id="chat-form">
+                <textarea
+                    id="question"
+                    placeholder="Message Smart AI..."
+                    rows="1"
+                    aria-label="Enter your message"
+                ></textarea>
+
+                <button type="submit" id="send-btn" aria-label="Send message">↑</button>
+            </form>
+
+            <p class="disclaimer">Smart AI can make mistakes. Check important information.</p>
+        </div>
+
+    </main>
+</div>
+
+<script src="script.js"></script>
+
+
+</body>
+</html>
